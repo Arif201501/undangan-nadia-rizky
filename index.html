@@ -9,6 +9,7 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://arif201501.github.io/undangan-nadia-rizky/">
 <meta name="theme-color" content="#0c2b21">
+<meta name="robots" content="noindex,nofollow">
 <meta property="og:title" content="The Wedding of Nadia & Rizky">
 <meta property="og:description" content="Sabtu, 12 Juni 2027 — Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu.">
 <meta property="og:image" content="https://arif201501.github.io/undangan-nadia-rizky/assets/og-image.jpg">
@@ -192,11 +193,115 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
   padding:11px 24px;font-size:15px;font-weight:600;transition:.35s;pointer-events:none;max-width:90%;text-align:center}
 #toast.tampil{opacity:1;transform:translate(-50%,0)}
 #petals{position:fixed;inset:0;z-index:130;pointer-events:none}
+
+/* ===== UPGRADE 13 DES: amplop, info inti, tema, katalog/paket, rekap ===== */
+.sampul-content{padding:40px 30px 30px}
+.amplop-wrap{margin:16px auto 4px;perspective:700px}
+.amplop{position:relative;width:216px;height:138px;margin:0 auto;filter:drop-shadow(0 16px 26px rgba(0,0,0,.5))}
+.amplop-surat{position:absolute;left:12px;right:12px;top:8px;height:112px;background:linear-gradient(180deg,#fffdf4,#f3e8c8);
+  border:1px solid #d9cfa9;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:#123a2c;transition:transform 1s cubic-bezier(.2,.8,.25,1) .35s;z-index:1}
+.amplop-surat .script{font-size:31px;line-height:1.1}
+.amplop-surat small{letter-spacing:.3em;font-size:10px;text-transform:uppercase;color:#7a5f0d;font-weight:700}
+.amplop-badan{position:absolute;inset:34px 0 0 0;z-index:2;border-radius:6px 6px 12px 12px;overflow:hidden;
+  background:linear-gradient(150deg,var(--emerald3),var(--emerald) 60%,#081f16);border:1px solid rgba(231,198,90,.8)}
+.amplop-badan::before,.amplop-badan::after{content:"";position:absolute;top:0;bottom:0;width:56%;
+  background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(0,0,0,.22));border-top:1px solid rgba(231,198,90,.55)}
+.amplop-badan::before{left:0;clip-path:polygon(0 0,100% 52%,0 100%)}
+.amplop-badan::after{right:0;clip-path:polygon(100% 0,0 52%,100% 100%)}
+.amplop-flap{position:absolute;left:0;right:0;top:30px;height:66px;z-index:3;transform-origin:top center;
+  clip-path:polygon(0 0,100% 0,50% 100%);
+  background:linear-gradient(180deg,#2f7a5c,var(--emerald3) 70%);
+  border-top:2px solid rgba(231,198,90,.95);filter:drop-shadow(0 2px 0 rgba(231,198,90,.65));
+  transition:transform .85s cubic-bezier(.3,.7,.3,1)}
+.segel{position:absolute;left:50%;top:78px;z-index:4;width:58px;height:58px;transform:translate(-50%,-50%);
+  transition:opacity .5s ease}
+.segel i{position:absolute;inset:0;border-radius:50%;
+  background:radial-gradient(circle at 35% 30%,#f7e39a,var(--gold2) 38%,var(--gold) 68%,#8a6d10);
+  box-shadow:inset 0 0 0 3px rgba(122,95,13,.55),inset 0 0 0 6px rgba(255,246,200,.55),0 6px 16px rgba(0,0,0,.45);
+  transition:transform .7s cubic-bezier(.3,.7,.3,1),opacity .7s}
+.segel i.kiri{clip-path:polygon(0 0,52% 0,46% 30%,56% 52%,44% 74%,52% 100%,0 100%)}
+.segel i.kanan{clip-path:polygon(52% 0,100% 0,100% 100%,52% 100%,44% 74%,56% 52%,46% 30%)}
+.segel b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+  font-family:var(--serif);font-size:17px;color:#4a3803;transition:opacity .3s}
+#sampul.terbuka .amplop-flap{transform:rotateX(178deg)}
+#sampul.terbuka .amplop-surat{transform:translateY(-52px)}
+#sampul.terbuka .segel b{opacity:0}
+#sampul.terbuka .segel i.kiri{transform:translate(-30px,14px) rotate(-38deg);opacity:0}
+#sampul.terbuka .segel i.kanan{transform:translate(30px,14px) rotate(38deg);opacity:0}
+.tema-chip{display:inline-block;border:1px solid var(--gold);border-radius:999px;padding:3px 14px;
+  font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;color:var(--gold3);
+  background:rgba(0,0,0,.28)}
+.info-inti{padding:40px 26px 44px}
+.info-nama{font-size:clamp(44px,13vw,58px);line-height:1.1;color:#fff}
+.info-nama .amp{color:var(--gold2)}
+.info-tanggal{font-family:var(--serif);font-size:21px;color:var(--gold3);margin-top:4px}
+.info-tempat{margin-top:12px;color:#e9e1c6;font-size:16px}
+.info-tempat b{color:#fff}
+.cd-ringkas{display:flex;justify-content:center;gap:8px;margin:20px 0 6px;flex-wrap:wrap}
+.cd-ringkas>span{background:rgba(255,255,255,.08);border:1px solid rgba(231,198,90,.6);border-radius:12px;
+  padding:8px 12px;font-family:var(--serif);font-weight:700;color:#fff;min-width:64px}
+.cd-ringkas small{display:block;font-family:var(--sans);font-weight:600;font-size:10px;letter-spacing:.22em;
+  text-transform:uppercase;color:var(--gold3)}
+.info-aksi{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+.info-aksi .btn{padding:13px 22px}
+.tema-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px;text-align:left}
+.tema-kartu{background:#fff;border:2px solid #e7dcbc;border-radius:20px;padding:18px;position:relative}
+.tema-kartu.aktif{border-color:var(--gold);box-shadow:0 14px 32px rgba(12,43,33,.18)}
+.tema-preview{height:104px;border-radius:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;margin-bottom:14px}
+.tema-preview .script{font-size:34px;line-height:1}
+.tema-preview small{letter-spacing:.3em;text-transform:uppercase;font-size:10px;font-weight:700}
+.prev-emerald{background:linear-gradient(150deg,#1a4d39,#0c2b21);color:#f3df9e;border:1px solid #c9a227}
+.prev-jawa{background:repeating-radial-gradient(circle at 12px 12px,rgba(184,134,47,.35) 0 5px,transparent 6px 24px),linear-gradient(150deg,#5a3418,#2e1a0c);color:#f3df9e;border:1px solid #b8862f}
+.prev-chat{background:repeating-radial-gradient(circle at 10px 10px,rgba(18,140,126,.16) 0 4px,transparent 5px 22px),#ece5dd;color:#075e54;border:1px solid #b9d8cf}
+.prev-chat .script{font-family:var(--sans);font-weight:700;font-size:24px}
+.tema-kode{font-size:12px;font-weight:700;letter-spacing:.22em;color:#7a5f0d;text-transform:uppercase}
+.tema-kartu h3{font-family:var(--serif);font-size:23px;color:var(--emerald2)}
+.tema-kartu p{color:var(--muted);font-size:15px;margin:4px 0 14px}
+.tema-kartu .btn{width:100%;justify-content:center;padding:12px}
+.badge-aktif{position:absolute;top:12px;right:12px;background:var(--emerald2);color:var(--gold3);
+  border:1px solid var(--gold);border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.12em;padding:3px 11px}
+.paket-grid{display:grid;grid-template-columns:1fr;gap:16px;margin-top:26px;text-align:left}
+.paket-kartu{background:#fff;border:2px solid #e7dcbc;border-radius:20px;padding:22px;position:relative}
+.paket-kartu.unggulan{border-color:var(--gold);background:linear-gradient(180deg,#fffdf2,#fff)}
+.paket-kartu h3{font-family:var(--serif);font-size:22px;color:var(--emerald2)}
+.paket-harga{font-family:var(--serif);font-size:36px;font-weight:700;color:#7a5f0d;line-height:1.15}
+.paket-harga small{font-size:14px;color:var(--muted);font-family:var(--sans);font-weight:500}
+.paket-kartu ul{list-style:none;margin-top:12px;color:var(--ink);font-size:15px}
+.paket-kartu li{padding:5px 0 5px 26px;position:relative}
+.paket-kartu li::before{content:"✓";position:absolute;left:2px;color:#1a7a4a;font-weight:700}
+.masa-aktif{margin-top:26px;background:linear-gradient(150deg,var(--emerald3),var(--emerald));color:var(--ivory);
+  border:1px solid var(--gold);border-radius:20px;padding:24px 22px}
+.masa-aktif .besar{font-family:var(--serif);font-size:30px;color:var(--gold3);font-weight:700;line-height:1.2}
+.masa-aktif p{margin-top:8px;font-size:15px;color:#e9e1c6;text-align:left}
+.bonus-wa{margin-top:20px;text-align:left}
+.bonus-wa textarea{background:#f4fbf2;border-color:#b9d8cf;font-size:15px;line-height:1.6}
+.btn-wa{background:linear-gradient(135deg,#128c4a,#25d366);color:#fff;width:100%;justify-content:center;
+  font-size:18px;padding:18px 20px;margin-top:22px;box-shadow:0 10px 26px rgba(18,140,74,.4)}
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:24px}
+.stat-box{background:#fff;border:1.5px solid #e7dcbc;border-radius:16px;padding:14px 4px 10px}
+.stat-num{font-family:var(--serif);font-size:32px;font-weight:700;color:var(--emerald2);line-height:1}
+.stat-lab{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#7a5f0d;font-weight:700;margin-top:5px}
+/* kulit tema Jawa JW-01 */
+body[data-tema="jawa"]{--emerald:#2e1a0c;--emerald2:#4a2a12;--emerald3:#6b421c;--gold:#b8862f;--gold2:#d9a84e;--gold3:#f3df9e;--ivory:#f3e5cb;--ivory2:#faf1de;background:#1c0f06}
+body[data-tema="jawa"] section.dark{background:repeating-radial-gradient(circle at 18px 18px,rgba(217,168,78,.08) 0 5px,transparent 6px 28px),linear-gradient(180deg,#3b2314,#2e1a0c)}
+body[data-tema="jawa"] .sampul-shade{background:linear-gradient(180deg,rgba(46,26,12,.6),rgba(46,26,12,.08) 34%,rgba(46,26,12,.32) 58%,rgba(28,15,6,.95))}
+/* kulit tema Chat CH-01 */
+body[data-tema="chat"]{--emerald:#075e54;--emerald2:#0b6e63;--emerald3:#128c7e;--gold:#1faa59;--gold2:#5fd68b;--gold3:#d9fdd3;--ivory:#ece5dd;--ivory2:#f4efe8;background:#0b3d37}
+body[data-tema="chat"] section.dark{background:repeating-radial-gradient(circle at 14px 14px,rgba(255,255,255,.045) 0 4px,transparent 5px 24px),linear-gradient(180deg,#075e54,#064e46)}
+body[data-tema="chat"] section.ivory{background:repeating-radial-gradient(circle at 14px 14px,rgba(18,140,126,.08) 0 5px,transparent 6px 30px),#ece5dd}
+body[data-tema="chat"] h2.judul,body[data-tema="chat"] .nama-lengkap,body[data-tema="chat"] .info-nama{font-family:var(--sans);font-weight:700}
+body[data-tema="chat"] h2.judul{font-size:36px}
+body[data-tema="chat"] .kartu,body[data-tema="chat"] .ucapan{border-radius:18px 18px 18px 4px}
+body[data-tema="chat"] .sampul-shade{background:linear-gradient(180deg,rgba(7,94,84,.55),rgba(7,94,84,.05) 34%,rgba(7,94,84,.28) 58%,rgba(4,46,41,.94))}
+@media(min-width:430px){.tema-grid{grid-template-columns:1fr 1fr 1fr}.paket-grid{grid-template-columns:1fr 1fr}}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
   .reveal{opacity:1;transform:none}
   #petals{display:none}
+  .amplop-flap,.amplop-surat,.segel i{transition:none!important}
 }
 </style>
 <noscript><style>#sampul{display:none}body.locked{overflow:auto}.reveal{opacity:1!important;transform:none!important}</style></noscript>
@@ -208,7 +313,7 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
 <!-- ============ SAMPUL ============ -->
 <div id="sampul" role="dialog" aria-label="Sampul undangan">
   <div class="sampul-inner">
-    <img class="bg" src="assets/hero.jpg" alt="Foto contoh pasangan Nadia dan Rizky">
+    <img class="bg" src="assets/hero.jpg" alt="Foto contoh pasangan Nadia dan Rizky" fetchpriority="high">
     <div class="sampul-shade"></div>
     <div class="frame"></div>
     <svg class="corner tl" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 41 V14 Q3 3 14 3 H41"/><circle cx="14" cy="14" r="3.2" fill="currentColor" stroke="none"/></svg>
@@ -221,7 +326,15 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
       <div class="sampul-spacer"></div>
       <h1 class="script sampul-nama">Nadia <span class="amp">&amp;</span> Rizky</h1>
       <p class="sampul-tanggal">Sabtu · 12 · 06 · 2027</p>
-      <div class="divider" aria-hidden="true"><span>◆</span></div>
+      <div class="amplop-wrap" aria-hidden="true">
+        <div class="amplop">
+          <div class="amplop-surat"><small>Undangan</small><span class="script">Nadia &amp; Rizky</span><small>12 · 06 · 2027</small></div>
+          <div class="amplop-badan"></div>
+          <div class="amplop-flap"></div>
+          <div class="segel"><i class="kiri"></i><i class="kanan"></i><b>N&amp;R</b></div>
+        </div>
+      </div>
+      <p style="margin-top:8px"><span class="tema-chip kode-tema">RE-01 · Royal Emerald</span></p>
       <p class="kepada">Kepada Yth.<br>Bapak/Ibu/Saudara/i</p>
       <p class="nama-tamu" id="nama-tamu">Tamu Undangan</p>
       <p class="di-tempat">di tempat</p>
@@ -232,13 +345,33 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
 </div>
 
 <div class="wrap" id="isi">
+  <!-- ============ INFO INTI (layar pertama) ============ -->
+  <section class="dark info-inti" id="info-inti">
+    <p><span class="tema-chip kode-tema">RE-01 · Royal Emerald</span></p>
+    <p class="kicker" style="margin-top:14px">The Wedding Of</p>
+    <h2 class="script info-nama">Nadia <span class="amp">&amp;</span> Rizky</h2>
+    <p class="info-tanggal">Sabtu, 12 Juni 2027</p>
+    <p class="info-tempat"><b>Akad</b> 08.00–10.00 WIB · Masjid Agung Al-Azhar (contoh)<br>
+    <b>Resepsi</b> 11.00–13.00 WIB · Gedung Serbaguna Senayan (contoh), Jakarta</p>
+    <div class="cd-ringkas" role="timer" aria-label="Hitung mundur ringkas menuju hari pernikahan">
+      <span><span id="cd2-hari">–</span><small>Hari</small></span>
+      <span><span id="cd2-jam">–</span><small>Jam</small></span>
+      <span><span id="cd2-menit">–</span><small>Menit</small></span>
+      <span><span id="cd2-detik">–</span><small>Detik</small></span>
+    </div>
+    <div class="info-aksi">
+      <a class="btn btn-gold" href="#acara">📍&nbsp; Acara &amp; Peta</a>
+      <a class="btn btn-outline-light" href="#rsvp">✉&nbsp; Konfirmasi Hadir</a>
+    </div>
+  </section>
+
   <!-- ============ AYAT + PEMBUKA ============ -->
   <section class="ivory" id="pembuka">
     <div class="reveal">
       <p class="kicker">Bismillahirrahmanirrahim</p>
       <p class="ayat">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
       <p class="sumber">QS. Ar-Rum: 21</p>
-      <img class="hero-foto" src="assets/hero.jpg" alt="Foto contoh pasangan Nadia dan Rizky">
+      <img class="hero-foto" src="assets/hero.jpg" alt="Foto contoh pasangan Nadia dan Rizky" loading="lazy" decoding="async" width="640" height="853">
       <p class="salam" style="margin-top:26px">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
       <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
     </div>
@@ -250,14 +383,14 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
       <p class="kicker">Mempelai</p>
       <h2 class="judul">Dua Hati, Satu Tujuan</h2>
       <div style="margin-top:34px">
-        <img class="mempelai-foto" src="assets/wanita.jpg" alt="Foto contoh mempelai wanita">
+        <img class="mempelai-foto" src="assets/wanita.jpg" alt="Foto contoh mempelai wanita" loading="lazy" decoding="async" width="380" height="380">
         <p class="nama-lengkap">Nadia Prameswari, S.E.</p>
         <p class="anak">Putri kedua dari<br>Bapak H. Bambang Prameswari<br>&amp; Ibu Hj. Ratna Dewi</p>
         <a class="sosial" href="#" aria-label="Instagram contoh Nadia" data-ig="1">IG</a>
       </div>
       <div class="amp-besar" aria-hidden="true">&amp;</div>
       <div>
-        <img class="mempelai-foto" src="assets/pria.jpg" alt="Foto contoh mempelai pria">
+        <img class="mempelai-foto" src="assets/pria.jpg" alt="Foto contoh mempelai pria" loading="lazy" decoding="async" width="380" height="380">
         <p class="nama-lengkap">Rizky Ramadhan, S.T.</p>
         <p class="anak">Putra pertama dari<br>Bapak H. Agus Ramadhan<br>&amp; Ibu Hj. Siti Maryam</p>
         <a class="sosial" href="#" aria-label="Instagram contoh Rizky" data-ig="1">IG</a>
@@ -411,13 +544,22 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
       <p class="kicker">RSVP &amp; Ucapan</p>
       <h2 class="judul">Konfirmasi Kehadiran</h2>
       <p style="margin-top:10px">Mohon konfirmasi kehadiran dan titipkan doa terbaik untuk kedua mempelai.</p>
+      <div class="stat-grid" aria-label="Rekap konfirmasi kehadiran contoh">
+        <div class="stat-box"><div class="stat-num" id="stat-hadir">0</div><div class="stat-lab">Hadir</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-ragu">0</div><div class="stat-lab">Ragu</div></div>
+        <div class="stat-box"><div class="stat-num" id="stat-tidak">0</div><div class="stat-lab">Tidak Hadir</div></div>
+      </div>
+      <p class="catatan">Rekap contoh lokal di perangkat ini (termasuk 2 ucapan contoh di bawah). Undangan asli: rekap masuk ke daftar tamu pasangan dan bisa dipantau real-time.</p>
+      <a class="btn btn-wa" target="_blank" rel="noopener"
+         href="https://wa.me/6281234567890?text=Assalamu%27alaikum%2C%20saya%20ingin%20mengonfirmasi%20kehadiran%20di%20pernikahan%20Nadia%20%26%20Rizky%2C%20Sabtu%2012%20Juni%202027.">💬&nbsp; Konfirmasi via WhatsApp</a>
+      <p class="catatan" style="text-align:center">Tombol besar untuk Bapak/Ibu yang lebih nyaman lewat WhatsApp. <b>Nomor contoh</b> — undangan asli memakai nomor pasangan/keluarga.</p>
       <form id="form-rsvp" novalidate>
         <label for="f-nama">Nama</label>
         <input id="f-nama" type="text" placeholder="Nama Bapak/Ibu/Saudara/i" autocomplete="name" required>
         <label>Konfirmasi kehadiran</label>
         <div class="pilihan" id="pilihan-hadir" role="group" aria-label="Pilihan kehadiran">
           <button type="button" data-nilai="Hadir" class="aktif">Hadir</button>
-          <button type="button" data-nilai="Mungkin">Mungkin</button>
+          <button type="button" data-nilai="Ragu">Ragu</button>
           <button type="button" data-nilai="Tidak hadir">Tidak Hadir</button>
         </div>
         <label for="f-jumlah">Jumlah tamu</label>
@@ -436,6 +578,123 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
     </div>
   </section>
 
+
+  <!-- ============ KATALOG TEMA & PAKET ============ -->
+  <section class="ivory" id="katalog">
+    <div class="reveal">
+      <p class="kicker">Katalog Tema</p>
+      <h2 class="judul">Pilih Temamu</h2>
+      <p style="margin-top:10px">Ketuk tema untuk melihat kulit visualnya langsung di halaman contoh ini.</p>
+      <div class="tema-grid">
+        <div class="tema-kartu" data-tema-kartu="emerald">
+          <div class="tema-preview prev-emerald"><small>The Wedding Of</small><span class="script">Nadia &amp; Rizky</span><small>12 · 06 · 2027</small></div>
+          <p class="tema-kode">RE-01</p><h3>Royal Emerald</h3>
+          <p>Hijau emerald + segel emas, kesan mewah dan elegan. Tema utama contoh ini.</p>
+          <a class="btn btn-outline" data-pilih-tema="emerald" href="?tema=emerald#buka-katalog">Lihat Tema RE-01</a>
+        </div>
+        <div class="tema-kartu" data-tema-kartu="jawa">
+          <div class="tema-preview prev-jawa"><small>The Wedding Of</small><span class="script">Nadia &amp; Rizky</span><small>12 · 06 · 2027</small></div>
+          <p class="tema-kode">JW-01</p><h3>Jawa Heritage</h3>
+          <p>Cokelat sogan + emas dengan motif kawung, hangat dan beradat.</p>
+          <a class="btn btn-outline" data-pilih-tema="jawa" href="?tema=jawa#buka-katalog">Lihat Tema JW-01</a>
+        </div>
+        <div class="tema-kartu" data-tema-kartu="chat">
+          <div class="tema-preview prev-chat"><small>Undangan</small><span class="script">Nadia &amp; Rizky 💬</span><small>12 · 06 · 2027</small></div>
+          <p class="tema-kode">CH-01</p><h3>Chat</h3>
+          <p>Gaya aplikasi chat yang akrab di semua umur, ringan dan santai.</p>
+          <a class="btn btn-outline" data-pilih-tema="chat" href="?tema=chat#buka-katalog">Lihat Tema CH-01</a>
+        </div>
+      </div>
+
+      <div class="masa-aktif">
+        <p class="besar">Masa aktif 1 tahun penuh</p>
+        <p>Link undangan aktif <b>1 tahun sejak diterbitkan</b> — cukup untuk undangan, kenang-kenangan, dan dibagikan ulang. Lewat 1 tahun link nonaktif; perpanjangan 1 tahun berikutnya +Rp15.000.</p>
+        <p><b>Revisi jelas:</b> revisi = perubahan data (nama, tanggal, jam, tempat, foto, nomor amplop). Bukan ganti tema/desain total — ganti tema +Rp10.000. Jatah revisi tiap paket tertulis di bawah, tidak ada biaya tersembunyi.</p>
+      </div>
+
+      <p class="kicker" style="margin-top:44px">Paket Harga</p>
+      <h2 class="judul">Paket Undangan</h2>
+      <div class="paket-grid">
+        <div class="paket-kartu">
+          <h3>Edit Sendiri</h3>
+          <p class="paket-harga">Rp15.000</p>
+          <ul>
+            <li>Template tema pilihan + panduan langkah demi langkah</li>
+            <li>Spreadsheet daftar tamu + link nama tamu tak terbatas</li>
+            <li>Masa aktif 1 tahun</li>
+            <li>Revisi data mandiri selama masa aktif</li>
+            <li>Bonus teks WhatsApp pengantar siap salin</li>
+          </ul>
+        </div>
+        <div class="paket-kartu unggulan">
+          <span class="badge-aktif">Paling Laris*</span>
+          <h3>Terima Beres</h3>
+          <p class="paket-harga">Rp29.000</p>
+          <ul>
+            <li>Semua fitur Edit Sendiri, kami yang isikan datanya</li>
+            <li>Jadi maksimal 1×24 jam setelah data lengkap</li>
+            <li>Masa aktif 1 tahun, nama tamu tak terbatas</li>
+            <li>Revisi data 3×</li>
+            <li>RSVP terekap + tombol WhatsApp untuk tamu sepuh</li>
+            <li>Musik, countdown, peta, galeri, amplop digital</li>
+          </ul>
+        </div>
+        <div class="paket-kartu">
+          <h3>Lengkap</h3>
+          <p class="paket-harga">Rp49.000</p>
+          <ul>
+            <li>Semua fitur Terima Beres</li>
+            <li>Masa aktif 1 tahun, nama tamu tak terbatas</li>
+            <li>Revisi data 5×</li>
+            <li>QRIS amplop digital + QR check-in tamu</li>
+            <li>Video undangan MP4 bersuara untuk status/story</li>
+            <li>Kit konten: teks WA, caption, pengingat H-7/H-3</li>
+          </ul>
+        </div>
+        <div class="paket-kartu unggulan">
+          <span class="badge-aktif">Premium</span>
+          <h3>Terima Beres Premium</h3>
+          <p class="paket-harga">Rp149.000</p>
+          <ul>
+            <li>Semua fitur Lengkap, pengerjaan prioritas</li>
+            <li>Masa aktif 1 tahun, nama tamu tak terbatas</li>
+            <li>Revisi data 10×</li>
+            <li>Video undangan bersuara premium (narasi + musik)</li>
+            <li>Tema premium / penyesuaian warna khusus</li>
+            <li>Pendampingan sampai hari H</li>
+          </ul>
+        </div>
+      </div>
+      <p class="catatan">*Label paket unggulan untuk contoh tampilan. Add-on: express 2 jam +Rp15.000 · ganti tema +Rp10.000 · bilingual +Rp15.000 · perpanjang 1 tahun +Rp15.000.</p>
+
+      <div class="bonus-wa">
+        <p class="kicker" style="text-align:center;margin-top:36px">Bonus Siap Pakai</p>
+        <h2 class="judul" style="text-align:center;font-size:42px">Teks WhatsApp Pengantar</h2>
+        <p style="text-align:center;margin:8px 0 14px">Tinggal ganti nama tamu dan link, lalu salin-tempel. Tanggal, jam, dan alamat ada di badan pesan supaya tetap terbaca walau link tidak dibuka.</p>
+        <label for="teks-wa">Contoh teks pengantar</label>
+        <textarea id="teks-wa" rows="11" readonly>Assalamu'alaikum Warahmatullahi Wabarakatuh
+
+Kepada Yth. Bapak/Ibu/Saudara/i [Nama Tamu]
+
+Dengan memohon rahmat dan ridha Allah SWT, kami mengundang Bapak/Ibu/Saudara/i untuk hadir pada pernikahan kami:
+
+Nadia &amp; Rizky
+Sabtu, 12 Juni 2027
+Akad 08.00-10.00 WIB, Resepsi 11.00-13.00 WIB
+Gedung Serbaguna Senayan (contoh), Jakarta
+
+Undangan lengkap (peta, RSVP, amplop digital):
+https://arif201501.github.io/undangan-nadia-rizky/?to=Nama+Tamu
+
+Merupakan suatu kehormatan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.
+
+Wassalamu'alaikum Warahmatullahi Wabarakatuh
+Kami yang berbahagia, Nadia &amp; Rizky</textarea>
+        <button class="btn btn-gold" type="button" id="btn-salin-wa" style="width:100%;justify-content:center;margin-top:14px">⧉&nbsp; Salin Teks WhatsApp</button>
+      </div>
+    </div>
+  </section>
+
   <!-- ============ PENUTUP ============ -->
   <section class="dark" id="penutup">
     <div class="reveal">
@@ -448,7 +707,7 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
       <p class="sampul-tanggal">12 · 06 · 2027</p>
     </div>
   </section>
-  <footer>Undangan digital contoh — tema Royal Emerald &amp; Gold.<br>Musik orisinal royalty-free. Data &amp; foto fiktif untuk penilaian desain.</footer>
+  <footer>Undangan digital contoh — <span class="kode-tema">RE-01 · Royal Emerald</span>.<br>Musik orisinal royalty-free. Data &amp; foto fiktif untuk penilaian desain. Masa aktif paket 1 tahun.</footer>
 </div>
 
 <!-- lightbox -->
@@ -463,11 +722,12 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
 
 <button id="btn-musik" type="button" aria-label="Jeda atau putar musik">♪</button>
 <nav id="nav-bawah" aria-label="Navigasi undangan">
-  <a href="#pembuka"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Beranda</a>
+  <a href="#info-inti"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9H4z"/></svg>Beranda</a>
   <a href="#mempelai"><svg viewBox="0 0 24 24"><circle cx="9" cy="14" r="5"/><circle cx="15" cy="14" r="5"/></svg>Mempelai</a>
   <a href="#acara"><svg viewBox="0 0 24 24"><rect x="4" y="6" width="16" height="14" rx="2"/><path d="M4 10h16M8 3v5M16 3v5"/></svg>Acara</a>
   <a href="#galeri"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l5-4 4 3 3-2 4 3"/></svg>Galeri</a>
   <a href="#rsvp"><svg viewBox="0 0 24 24"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg>RSVP</a>
+  <a href="#katalog"><svg viewBox="0 0 24 24"><path d="M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z"/></svg>Tema</a>
 </nav>
 <div id="toast" role="status"></div>
 <audio id="musik" src="assets/musik-latar-undangan.mp3" loop preload="none"></audio>
@@ -479,6 +739,29 @@ var $=function(id){return document.getElementById(id)};
 var params=new URLSearchParams(location.search);
 
 /* Nama tamu dari ?to= — textContent, aman dari injeksi */
+/* Tema dari ?tema= — default Royal Emerald RE-01 */
+var TEMA={emerald:{kode:"RE-01 · Royal Emerald",warna:"#0c2b21"},
+          jawa:{kode:"JW-01 · Jawa Heritage",warna:"#2e1a0c"},
+          chat:{kode:"CH-01 · Chat",warna:"#075e54"}};
+var temaParam=(params.get("tema")||"emerald").toLowerCase();
+if(!TEMA[temaParam])temaParam="emerald";
+document.body.setAttribute("data-tema",temaParam);
+document.querySelectorAll(".kode-tema").forEach(function(el){el.textContent=TEMA[temaParam].kode;});
+var metaWarna=document.querySelector('meta[name="theme-color"]');
+if(metaWarna)metaWarna.setAttribute("content",TEMA[temaParam].warna);
+document.querySelectorAll("[data-tema-kartu]").forEach(function(k){
+  var aktif=k.getAttribute("data-tema-kartu")===temaParam;
+  k.classList.toggle("aktif",aktif);
+  if(aktif){var b=document.createElement("span");b.className="badge-aktif";b.textContent="Sedang Dilihat";k.appendChild(b);}
+});
+document.querySelectorAll("[data-pilih-tema]").forEach(function(a){
+  var q=new URLSearchParams();
+  q.set("tema",a.getAttribute("data-pilih-tema"));
+  if(params.get("to"))q.set("to",params.get("to"));
+  q.set("buka","1");
+  a.href="?"+q.toString()+"#katalog";
+});
+
 var to=params.get("to");
 if(to){ $("nama-tamu").textContent=to.slice(0,80); $("f-nama").value=to.slice(0,80); }
 
@@ -497,8 +780,20 @@ btnMusik.addEventListener("click",function(){ if(musik.paused){musik.play().catc
 
 /* Buka undangan */
 var dibuka=false;
-function buka(putarMusik){
-  if(dibuka)return; dibuka=true;
+function buka(putarMusik,animasiAmplop){
+  if(dibuka)return;
+  var gerakKurangi=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if(animasiAmplop&&!gerakKurangi){
+    dibuka=true;
+    $("sampul").classList.add("terbuka");
+    if(putarMusik){ musik.play().catch(function(){}); }
+    setTimeout(function(){ tampilIsi(false); },1150);
+    return;
+  }
+  tampilIsi(putarMusik);
+}
+function tampilIsi(putarMusik){
+  dibuka=true;
   $("sampul").classList.add("gone");
   document.body.classList.remove("locked");
   $("nav-bawah").classList.add("tampil");
@@ -507,7 +802,7 @@ function buka(putarMusik){
   setMusikUI(); mulaiKelopak();
   setTimeout(function(){ $("sampul").style.display="none"; },1000);
 }
-$("btn-buka").addEventListener("click",function(){ buka(true); });
+$("btn-buka").addEventListener("click",function(){ buka(true,true); });
 if(params.get("buka")==="1"){ /* parameter tes/pratinjau: tanpa transisi, langsung ke anchor */
   var st=document.createElement("style");
   st.textContent=".reveal{opacity:1!important;transform:none!important;transition:none!important}html{scroll-behavior:auto!important}";
@@ -558,6 +853,10 @@ function tick(){
   $("cd-jam").textContent=pad(Math.floor(d/36e5)%24);
   $("cd-menit").textContent=pad(Math.floor(d/6e4)%60);
   $("cd-detik").textContent=pad(Math.floor(d/1e3)%60);
+  $("cd2-hari").textContent=Math.floor(d/864e5);
+  $("cd2-jam").textContent=pad(Math.floor(d/36e5)%24);
+  $("cd2-menit").textContent=pad(Math.floor(d/6e4)%60);
+  $("cd2-detik").textContent=pad(Math.floor(d/1e3)%60);
 }
 tick(); setInterval(tick,1000);
 
@@ -633,6 +932,19 @@ document.querySelectorAll("[data-salin]").forEach(function(b){
   });
 });
 
+/* Salin teks WA pengantar */
+$("btn-salin-wa").addEventListener("click",function(){
+  var teks=$("teks-wa").value;
+  function sukses(){toast("Teks WhatsApp tersalin ✓");}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(teks).then(sukses).catch(function(){cadangan();});
+  }else cadangan();
+  function cadangan(){
+    var ta=$("teks-wa"); ta.focus(); ta.select();
+    try{document.execCommand("copy");sukses();}catch(e){toast("Teks terpilih — salin manual ya");}
+  }
+});
+
 /* RSVP + ucapan (contoh lokal) */
 var kehadiran="Hadir";
 $("pilihan-hadir").addEventListener("click",function(e){
@@ -647,10 +959,19 @@ var contohAwal=[
  {nama:"Sahabat Kampus (contoh)",hadir:"Hadir",ucapan:"Akhirnya! Lancar sampai hari H, jadi keluarga sakinah mawaddah warahmah ya."}
 ];
 function renderUcapan(){
+  var semua=contohAwal.concat(ambilUcapan());
+  var hitung={Hadir:0,Ragu:0,"Tidak hadir":0};
+  semua.forEach(function(u){
+    var k=(u.hadir==="Mungkin")?"Ragu":u.hadir;
+    if(hitung.hasOwnProperty(k))hitung[k]++;
+  });
+  $("stat-hadir").textContent=hitung.Hadir;
+  $("stat-ragu").textContent=hitung.Ragu;
+  $("stat-tidak").textContent=hitung["Tidak hadir"];
   var list=$("ucapan-list"); list.innerHTML="";
-  contohAwal.concat(ambilUcapan()).slice().reverse().forEach(function(u){
+  semua.slice().reverse().forEach(function(u){
     var d=document.createElement("div"); d.className="ucapan";
-    var tag=document.createElement("span"); tag.className="hadir-tag"; tag.textContent=u.hadir;
+    var tag=document.createElement("span"); tag.className="hadir-tag"; tag.textContent=(u.hadir==="Mungkin")?"Ragu":u.hadir;
     var b=document.createElement("b"); b.textContent=u.nama;
     var p=document.createElement("p"); p.textContent=u.ucapan;
     d.appendChild(tag); d.appendChild(b); d.appendChild(p); list.appendChild(d);
