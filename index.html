@@ -1424,6 +1424,7 @@ var mempelai=document.querySelector("#mempelai .reveal");
 
 
 
+
 <!-- QC-FINAL-20261213 -->
 <style>
 /* Perbaikan sisa QC: tidak ada overlay menimpa konten, reveal tidak
@@ -1523,6 +1524,11 @@ body[data-tema="jawa"] .ornamen-jawa .aksara{color:#3b2314;font-weight:700;backg
 body[data-tema="jawa"] .dark .ornamen-jawa .aksara{color:#f3df9e;background:#241105}
 body[data-tema="jawa"] .weton-chip{font-size:16px;line-height:1.8;letter-spacing:.02em}
 @media(max-height:640px){.info-inti{padding:22px 20px 76px}.info-nama{font-size:38px}.cd-ringkas{margin:12px 0 2px}.info-aksi{margin-top:12px}body[data-tema="chat"] .sampul-content>.badge-contoh{position:static;align-self:flex-end;margin:0 0 6px}}
+
+#nav-bawah{opacity:0;pointer-events:none;transform:translate(-50%,120%)}
+body.nav-tampil #nav-bawah{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+body.nav-sembunyi #nav-bawah{opacity:0!important;pointer-events:none!important;transform:translate(-50%,120%)!important}
+body[data-tema="chat"] .pilihan button.aktif{background:#075e54;color:#fff;border-color:#075e54}
 @media(max-width:360px){#nav-bawah a,#btn-musik small{font-size:9px}.info-aksi .btn{padding:12px 14px}}
 </style>
 <script>
@@ -1534,13 +1540,14 @@ body[data-tema="jawa"] .weton-chip{font-size:16px;line-height:1.8;letter-spacing
  var nav=document.getElementById('nav-bawah'),musik=document.getElementById('btn-musik');
  if(nav&&musik){musik.innerHTML='<span aria-hidden="true">♪</span><small>Musik</small>';nav.appendChild(musik);}
  /* nav sembunyi saat form/katalog terlihat agar tidak menutupi kartu */
- var target=[document.getElementById('form-rsvp'),document.getElementById('katalog')].filter(Boolean);
+ var target=[document.getElementById('rsvp'),document.getElementById('katalog')].filter(Boolean);
  if('IntersectionObserver' in window&&target.length){
   var terlihat=new Set();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?terlihat.add(e.target):terlihat.delete(e.target);});
    document.body.classList.toggle('nav-sembunyi',terlihat.size>0);},{threshold:.08});
   target.forEach(function(t){io.observe(t);});
  }
+ addEventListener('scroll',function(){document.body.classList.toggle('nav-tampil',scrollY>80);},{passive:true});
  document.querySelectorAll('#form-rsvp input,#form-rsvp select,#form-rsvp textarea').forEach(function(el){
   el.addEventListener('focus',function(){document.body.classList.add('nav-sembunyi');});
   el.addEventListener('blur',function(){document.body.classList.remove('nav-sembunyi');});
