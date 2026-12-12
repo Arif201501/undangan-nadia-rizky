@@ -612,6 +612,12 @@ body[data-tema="jawa"] .monogram{width:76px;height:76px;aspect-ratio:1/1;flex:no
 .segel i{clip-path:none!important;border-radius:50%!important;opacity:1}
 #sampul.terbuka .segel{opacity:0}
 .amplop-flap{filter:drop-shadow(0 2px 0 rgba(231,198,90,.9)) drop-shadow(0 6px 8px rgba(0,0,0,.35))}
+/* QC final: badge CONTOH tidak menutup eyebrow, tanggal kontras di atas foto */
+.badge-contoh{top:10px;right:10px;padding:5px 12px;font-size:11px}
+body:not([data-tema="chat"]) .eyebrow{letter-spacing:.30em;text-indent:.30em;max-width:72%;margin-left:auto;margin-right:auto}
+body:not([data-tema="chat"]) .sampul-tanggal{display:inline-block;align-self:center;background:rgba(8,31,22,.55);
+ padding:5px 14px 5px calc(14px + .34em);border-radius:999px;color:#f7e39a;font-weight:600;
+ text-shadow:0 1px 6px rgba(0,0,0,.9)}
 /* kontras + target sentuh dari qc_web */
 body[data-tema="chat"] #btn-buka{color:#043b2a}
 body[data-tema="chat"] .chat-header .avatar{color:#043b2a}
@@ -626,6 +632,13 @@ body[data-tema="chat"] .chat-header .avatar{color:#043b2a}
 }
 </style>
 <noscript><style>#sampul{display:none}body.locked{overflow:auto}.reveal{opacity:1!important;transform:none!important}</style></noscript>
+<style>/* QC G23 13 Des: badge CONTOH menimpa eyebrow, kontras segel + tombol chat, IG placeholder */
+.eyebrow{max-width:calc(100% - 128px);margin-left:auto;margin-right:auto;text-align:center}
+.segel b{color:#241a00}
+body[data-tema="chat"] .btn-gold{color:#05351d}
+button.sosial{background:transparent;cursor:pointer;font:inherit;color:inherit;min-width:44px;min-height:44px}
+.btn{min-height:48px}
+</style>
 </head>
 <body class="locked">
 <div class="badge-contoh" aria-label="Ini contoh undangan">Contoh</div>
@@ -708,14 +721,14 @@ body[data-tema="chat"] .chat-header .avatar{color:#043b2a}
         <img class="mempelai-foto" src="assets/wanita.jpg" alt="Foto contoh mempelai wanita" loading="lazy" decoding="async" width="380" height="380">
         <p class="nama-lengkap">Nadia Prameswari, S.E.</p>
         <p class="anak">Putri kedua dari<br>Bapak H. Bambang Prameswari<br>&amp; Ibu Hj. Ratna Dewi</p>
-        <a class="sosial" href="#" aria-label="Instagram contoh Nadia" data-ig="1">IG</a>
+        <button type="button" class="sosial" aria-label="Instagram contoh Nadia" data-ig="1">IG</button>
       </div>
       <div class="amp-besar" aria-hidden="true">&amp;</div>
       <div>
         <img class="mempelai-foto" src="assets/pria.jpg" alt="Foto contoh mempelai pria" loading="lazy" decoding="async" width="380" height="380">
         <p class="nama-lengkap">Rizky Ramadhan, S.T.</p>
         <p class="anak">Putra pertama dari<br>Bapak H. Agus Ramadhan<br>&amp; Ibu Hj. Siti Maryam</p>
-        <a class="sosial" href="#" aria-label="Instagram contoh Rizky" data-ig="1">IG</a>
+        <button type="button" class="sosial" aria-label="Instagram contoh Rizky" data-ig="1">IG</button>
       </div>
       <p class="catatan">Nama, foto, dan keluarga di halaman ini adalah contoh fiktif untuk penilaian desain.</p>
     </div>
