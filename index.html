@@ -7,6 +7,8 @@
 <meta name="description" content="Undangan pernikahan Nadia & Rizky, Sabtu 12 Juni 2027. Dengan penuh syukur kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu.">
 <!-- OG preview WhatsApp / media sosial -->
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://arif201501.github.io/undangan-nadia-rizky/">
+<meta name="theme-color" content="#0c2b21">
 <meta property="og:title" content="The Wedding of Nadia & Rizky">
 <meta property="og:description" content="Sabtu, 12 Juni 2027 — Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu.">
 <meta property="og:image" content="https://arif201501.github.io/undangan-nadia-rizky/assets/og-image.jpg">
@@ -51,21 +53,21 @@ img{display:block;max-width:100%}
 .corner.tl{top:8px;left:8px}.corner.tr{top:8px;right:8px;transform:scaleX(-1)}
 .corner.bl{bottom:8px;left:8px;transform:scaleY(-1)}.corner.br{bottom:8px;right:8px;transform:scale(-1)}
 .sampul-content{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
-  text-align:center;padding:52px 34px 40px}
+  text-align:center;padding:52px 34px 40px;overflow-y:auto}
 .eyebrow{letter-spacing:.42em;text-transform:uppercase;font-size:13px;font-weight:500;color:var(--gold3)}
 .monogram{margin-top:14px;width:74px;height:74px;border:1px solid rgba(231,198,90,.8);border-radius:50%;
   display:flex;align-items:center;justify-content:center;font-family:var(--serif);font-size:26px;color:var(--gold3);
   background:rgba(7,26,19,.35);backdrop-filter:blur(2px)}
 .sampul-spacer{flex:1}
 .script{font-family:var(--script);font-weight:400}
-.sampul-nama{font-size:64px;line-height:1.08;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.sampul-nama{font-size:clamp(48px,15vw,64px);line-height:1.08;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.45)}
 .sampul-nama .amp{color:var(--gold2);font-size:48px}
 .sampul-tanggal{margin-top:10px;letter-spacing:.34em;text-transform:uppercase;font-size:14px;color:var(--gold3)}
 .divider{display:flex;align-items:center;gap:12px;margin:18px auto;width:210px;color:var(--gold)}
 .divider::before,.divider::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold),transparent)}
 .divider span{font-size:13px}
 .kepada{font-size:15px;color:#efe8d2}
-.nama-tamu{font-family:var(--serif);font-size:27px;font-weight:600;color:#fff;margin:4px 0 2px;word-break:break-word}
+.nama-tamu{font-family:var(--serif);font-size:clamp(20px,6.2vw,27px);line-height:1.3;font-weight:600;color:#fff;margin:4px 0 2px;word-break:break-word}
 .di-tempat{font-size:14px;color:#d9d2ba}
 .btn{display:inline-flex;align-items:center;gap:10px;border:none;cursor:pointer;text-decoration:none;
   font-family:var(--sans);font-size:16px;font-weight:600;letter-spacing:.06em;border-radius:999px;
@@ -197,6 +199,7 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
   #petals{display:none}
 }
 </style>
+<noscript><style>#sampul{display:none}body.locked{overflow:auto}.reveal{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 <body class="locked">
 <div class="badge-contoh" aria-label="Ini contoh undangan">Contoh</div>
@@ -234,7 +237,7 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
     <div class="reveal">
       <p class="kicker">Bismillahirrahmanirrahim</p>
       <p class="ayat">“Dan di antara tanda-tanda (kebesaran)-Nya ialah Dia menciptakan pasangan-pasangan untukmu dari jenismu sendiri, agar kamu cenderung dan merasa tenteram kepadanya, dan Dia menjadikan di antaramu rasa kasih dan sayang.”</p>
-      <p class="sumber">QS. Ar-Rum : 21</p>
+      <p class="sumber">QS. Ar-Rum: 21</p>
       <img class="hero-foto" src="assets/hero.jpg" alt="Foto contoh pasangan Nadia dan Rizky">
       <p class="salam" style="margin-top:26px">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
       <p>Dengan memohon rahmat dan ridha Allah SWT, kami bermaksud menyelenggarakan pernikahan putra-putri kami. Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.</p>
@@ -250,14 +253,14 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
         <img class="mempelai-foto" src="assets/wanita.jpg" alt="Foto contoh mempelai wanita">
         <p class="nama-lengkap">Nadia Prameswari, S.E.</p>
         <p class="anak">Putri kedua dari<br>Bapak H. Bambang Prameswari<br>&amp; Ibu Hj. Ratna Dewi</p>
-        <a class="sosial" href="#" aria-label="Instagram contoh Nadia" onclick="return false">IG</a>
+        <a class="sosial" href="#" aria-label="Instagram contoh Nadia" data-ig="1">IG</a>
       </div>
       <div class="amp-besar" aria-hidden="true">&amp;</div>
       <div>
         <img class="mempelai-foto" src="assets/pria.jpg" alt="Foto contoh mempelai pria">
         <p class="nama-lengkap">Rizky Ramadhan, S.T.</p>
         <p class="anak">Putra pertama dari<br>Bapak H. Agus Ramadhan<br>&amp; Ibu Hj. Siti Maryam</p>
-        <a class="sosial" href="#" aria-label="Instagram contoh Rizky" onclick="return false">IG</a>
+        <a class="sosial" href="#" aria-label="Instagram contoh Rizky" data-ig="1">IG</a>
       </div>
       <p class="catatan">Nama, foto, dan keluarga di halaman ini adalah contoh fiktif untuk penilaian desain.</p>
     </div>
@@ -347,7 +350,7 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
         <div class="tl-item">
           <p class="tl-tahun">12 Juni 2027 · Pernikahan</p>
           <p class="tl-judul">Hari yang Dinanti</p>
-          <p class="tl-teks">Kini kami bersiap mengikat janji suci. Doa restu Bapak/Ibu/Saudara/i adalah hadiah terindah bagi kami.</p>
+          <p class="tl-teks">Kini kami bersiap mengikat janji suci. Doa restu Bapak/Ibu/Saudara/i sangat kami harapkan.</p>
         </div>
       </div>
     </div>
@@ -420,7 +423,7 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
         <label for="f-jumlah">Jumlah tamu</label>
         <select id="f-jumlah">
           <option value="1">1 orang</option>
-          <option value="2" selected>2 orang</option>
+          <option value="2">2 orang</option>
           <option value="3">3 orang</option>
           <option value="4">4 orang</option>
         </select>
@@ -531,7 +534,7 @@ function mulaiKelopak(){
   var cv=$("petals"),ctx=cv.getContext("2d"),W,H,ps=[];
   function ukuran(){W=cv.width=innerWidth;H=cv.height=innerHeight;}
   ukuran(); addEventListener("resize",ukuran);
-  for(var i=0;i<22;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
+  for(var i=0;i<14;i++)ps.push({x:Math.random()*innerWidth,y:Math.random()*innerHeight,
     r:3+Math.random()*5,s:.35+Math.random()*.7,ph:Math.random()*6.28,sw:.4+Math.random()*.8});
   (function loop(t){
     ctx.clearRect(0,0,W,H);
@@ -539,7 +542,7 @@ function mulaiKelopak(){
       p.y+=p.s; p.x+=Math.sin(t/1400+p.ph)*p.sw*.4;
       if(p.y>H+12){p.y=-12;p.x=Math.random()*W;}
       ctx.save();ctx.translate(p.x,p.y);ctx.rotate(Math.sin(t/900+p.ph)*.7);
-      ctx.fillStyle="rgba(231,198,90,.5)";
+      ctx.fillStyle="rgba(231,198,90,.32)";
       ctx.beginPath();ctx.ellipse(0,0,p.r,p.r*.55,0,0,6.29);ctx.fill();ctx.restore();
     });
     requestAnimationFrame(loop);
@@ -579,7 +582,7 @@ var grid=$("galeri-grid"), lb=$("lightbox"), lbImg=$("lb-img"), lbIdx=0;
 fotos.forEach(function(src,i){
   var b=document.createElement("button"); b.type="button";
   b.setAttribute("aria-label","Perbesar foto galeri "+(i+1));
-  var im=document.createElement("img"); im.src=src; im.alt="Foto galeri contoh "+(i+1); im.loading="lazy";
+  var im=document.createElement("img"); im.src=src; im.alt="Foto galeri contoh "+(i+1); im.loading="lazy"; im.width=480; im.height=640;
   b.appendChild(im); b.addEventListener("click",function(){tampilLb(i);});
   grid.appendChild(b);
 });
@@ -608,6 +611,11 @@ document.addEventListener("keydown",function(e){
   }
   svg.innerHTML='<rect width="100" height="100" fill="#fff"/>'+out+finder(0,0)+finder(n-7,0)+finder(0,n-7);
 })();
+
+/* Instagram contoh: belum ada akun asli */
+document.querySelectorAll("[data-ig]").forEach(function(a){
+  a.addEventListener("click",function(e){e.preventDefault();toast("Instagram contoh \u2014 undangan asli terhubung ke akun mempelai");});
+});
 
 /* Salin nomor/alamat */
 document.querySelectorAll("[data-salin]").forEach(function(b){
