@@ -1428,6 +1428,7 @@ var mempelai=document.querySelector("#mempelai .reveal");
 
 
 
+
 <!-- QC-FINAL-20261213 -->
 <style>
 /* Perbaikan sisa QC: tidak ada overlay menimpa konten, reveal tidak
@@ -1551,6 +1552,8 @@ body[data-tema="chat"] .chat-salam{display:block;align-self:flex-start;backgroun
 body.nama-panjang[data-tema="chat"] .chat-foto{display:none}
 body.nama-panjang[data-tema="chat"] .chat-salam{margin-top:2px}
 body.nama-panjang .nama-tamu{font-size:15px;line-height:1.45}
+
+@media(max-height:640px){body.nama-panjang[data-tema="chat"] .chat-salam{display:none}body.nama-panjang[data-tema="chat"] .nama-tamu{font-size:13px;line-height:1.35}body.nama-panjang[data-tema="chat"] .sampul-nama{font-size:30px}}
 @media(max-width:360px){#nav-bawah a,#btn-musik small{font-size:9px}.info-aksi .btn{padding:12px 14px}}
 </style>
 <script>
