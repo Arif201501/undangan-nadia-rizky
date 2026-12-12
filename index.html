@@ -506,7 +506,7 @@ body[data-tema="jawa"] .wayang-pasangan figure{margin:0;text-align:center}
 body[data-tema="jawa"] .wayang-pasangan svg{width:62px;height:118px}
 body[data-tema="jawa"] .wayang-pasangan figcaption{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#8a5a24;margin-top:4px}
 body[data-tema="jawa"] .wayang-pasangan figure:last-child svg{transform:scaleX(-1)}
-body[data-tema="jawa"] .weton-chip{display:inline-block;margin-top:12px;padding:10px 18px;line-height:1.9;font-family:'Noto Serif Javanese',serif;border:1px solid #d9a84e;border-radius:999px;background:rgba(36,17,5,.72);color:#f3df9e;font-size:14px;letter-spacing:.08em}
+body[data-tema="jawa"] .weton-chip{display:inline-block;max-width:76%;margin-bottom:56px;margin-top:12px;padding:10px 18px;line-height:1.9;font-family:'Noto Serif Javanese',serif;border:1px solid #d9a84e;border-radius:999px;background:rgba(36,17,5,.72);color:#f3df9e;font-size:14px;letter-spacing:.08em}
 body[data-tema="jawa"] .adat-jawa{display:block}
 body[data-tema="jawa"] .kartu{border-image:repeating-linear-gradient(45deg,#8a5a24 0 8px,#d9a84e 8px 10px,#8a5a24 10px 18px) 2}
 body[data-tema="jawa"] .adat-urut{list-style:none;margin:14px 0 4px;padding:0;text-align:left}
@@ -542,6 +542,70 @@ body[data-tema="jawa"] .aksara-besar{font-family:'Noto Serif Javanese',serif;fon
   .amplop{transform:scale(.80);margin:0 auto -24px}
 }
 
+/* ===== PERBAIKAN QC 13 DES: chat tanpa ruang kosong + badge Jawa lingkaran =====
+   Catatan QC: (1) sampul Chat ruang kosong ~seperempat layar antara pill
+   "The Wedding Of" dan gelembung nama (spacer flex mengembang karena
+   monogram+amplop disembunyikan di tema chat). Diisi gelembung foto ala
+   pesan WhatsApp, tinggi mengikuti viewport. (2) badge/monogram N&R tema
+   Jawa oval vertikal (width<height + radius asimetris) — dijadikan
+   lingkaran sempurna aspect-ratio 1 di semua breakpoint. */
+.chat-foto{display:none}
+body[data-tema="chat"] .chat-foto{display:block;align-self:flex-start;width:min(76%,302px);
+ margin:14px 0 2px;background:#fff;padding:6px 6px 8px;border-radius:12px 12px 12px 0;
+ box-shadow:0 1px 3px rgba(0,0,0,.18)}
+body[data-tema="chat"] .chat-foto img{display:block;width:100%;height:196px;object-fit:cover;
+ object-position:center 22%;border-radius:8px}
+body[data-tema="chat"] .chat-foto figcaption{display:flex;justify-content:space-between;gap:10px;
+ padding:7px 4px 0;font-size:12.5px;color:#54656f}
+body[data-tema="chat"] .chat-centang{color:#53bdeb;font-weight:700;letter-spacing:-2px}
+body[data-tema="jawa"] .monogram{width:76px;height:76px;aspect-ratio:1/1;flex:none;
+ border-radius:50%}
+@media (max-height:840px){
+  body[data-tema="chat"] .chat-foto img{height:186px}
+  body[data-tema="jawa"] .monogram{width:66px;height:66px}
+}
+@media (max-height:730px){
+  body[data-tema="chat"] .chat-foto{margin-top:10px}
+  body[data-tema="chat"] .chat-foto img{height:92px}
+  body[data-tema="jawa"] .monogram{width:58px;height:58px}
+}
+@media (max-height:620px){
+  body[data-tema="chat"] .chat-foto img{height:52px}
+  body[data-tema="chat"] .chat-foto figcaption{display:none}
+  body[data-tema="jawa"] .monogram{width:46px;height:46px}
+  /* layar pendek: sampul muat penuh, footer tidak di bawah lipatan */
+  .sampul-content{padding-top:16px;padding-bottom:14px}
+  .eyebrow{font-size:11px}
+  body[data-tema="jawa"] .pendopo{width:150px}
+  .monogram{width:46px;height:46px;margin-top:6px;font-size:17px}
+  .sampul-nama{font-size:32px}
+  .sampul-nama .amp{font-size:28px}
+  .sampul-tanggal{font-size:11.5px;margin-top:4px}
+  .amplop-wrap{margin-top:10px}
+  .amplop{transform:scale(.58);margin:0 auto -40px}
+  .tema-chip{font-size:11px;padding:5px 12px}
+  .kepada{font-size:12.5px;line-height:1.4}
+  .nama-tamu{font-size:19px}
+  .di-tempat{font-size:12px}
+  #btn-buka{margin-top:10px;padding:10px 20px;font-size:14px;letter-spacing:.04em}
+  .sampul-content>p:last-child{margin-top:8px!important;font-size:11.5px!important}
+  body[data-tema="chat"] .sampul-content{padding-top:70px}
+  body[data-tema="chat"] .eyebrow{padding:4px 14px}
+  body[data-tema="chat"] .chat-foto{margin-top:8px}
+  body[data-tema="chat"] .sampul-nama{font-size:26px;padding:10px 14px}
+  body[data-tema="chat"] .sampul-nama .amp{font-size:24px}
+  body[data-tema="chat"] .kepada,body[data-tema="chat"] .nama-tamu,body[data-tema="chat"] .di-tempat{padding:6px 12px;margin-top:4px}
+  body[data-tema="chat"] .nama-tamu{font-size:18px}
+  body[data-tema="chat"] #btn-buka{padding:13px;font-size:16px}
+}
+/* surat di dalam amplop tidak dirender sebelum dibuka (bukan teks tertutup) */
+.amplop-surat{visibility:hidden}
+#sampul.terbuka .amplop-surat{visibility:visible}
+/* kontras + target sentuh dari qc_web */
+body[data-tema="chat"] #btn-buka{color:#043b2a}
+body[data-tema="chat"] .chat-header .avatar{color:#043b2a}
+.sosial{width:44px;height:44px}
+
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -568,6 +632,7 @@ body[data-tema="jawa"] .aksara-besar{font-family:'Noto Serif Javanese',serif;fon
     <svg class="corner br" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M3 41 V14 Q3 3 14 3 H41"/><circle cx="14" cy="14" r="3.2" fill="currentColor" stroke="none"/></svg>
     <div class="sampul-content">
       <p class="eyebrow">The Wedding Of</p>
+      <figure class="chat-foto" aria-hidden="true"><img src="assets/hero.jpg" alt=""><figcaption><span>Nadia &amp; Rizky · 12.06.2027</span><span class="chat-centang">✓✓</span></figcaption></figure>
       <div class="monogram" aria-hidden="true">N<span style="color:var(--gold2);font-size:19px">&nbsp;&amp;&nbsp;</span>R</div>
       <div class="sampul-spacer"></div>
       <h1 class="script sampul-nama">Nadia <span class="amp">&amp;</span> Rizky</h1>
@@ -1268,11 +1333,11 @@ $("form-rsvp").addEventListener("submit",function(e){
   g.innerHTML="<i></i><i></i><i></i><i></i><i></i>";sec.appendChild(g);
  });
  var ganti=[["Kepada Yth.","Katur Dhumateng"],["di tempat","ing papan"],["Buka Undangan","Mangga Dipunbikak"],
- ["The Wedding Of","Pawiwahan"],["Mempelai","Penganten Kakung saha Putri"],["Acara & Peta","Wektu saha Papan"],
- ["Konfirmasi Hadir","Pawartos Rawuh"],["Beranda","Wiwitan"],["Galeri","Potret"],["Tema","Busana"]];
+ ["The Wedding Of","Pawiwahan"],["Acara & Peta","Wektu saha Papan"],
+ ["Konfirmasi Hadir","Pawartos Rawuh"],["Beranda","Wiwitan"],["Galeri","Potret"]];
  document.querySelectorAll("p,button,a,h2,h3,span,small").forEach(function(el){
   
-  ganti.forEach(function(g){if(el.textContent.trim()===g[0])el.textContent=g[1]; else if(el.children.length===0&&el.textContent.includes(g[0]))el.textContent=el.textContent.replace(g[0],g[1]);});
+  ganti.forEach(function(g){el.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.includes(g[0]))n.textContent=n.textContent.replace(g[0],g[1]);});});
  });
 })();
 </script>
@@ -1291,7 +1356,7 @@ $("form-rsvp").addEventListener("submit",function(e){
  if(info){var w=document.createElement("p");w.innerHTML='<span class="weton-chip">ꦱꦧ꧀ꦠꦸꦏ꧀ꦭꦶꦮꦺꦴꦤ꧀ · Sabtu Kliwon · 12 Juni 2027</span>';info.appendChild(w);}
  var wayang='<div class="wayang-pasangan" aria-hidden="true">'
   +'<figure><svg viewBox="0 0 62 118" fill="currentColor"><path d="M38 2 L46 16 L40 18 C44 24 44 30 40 34 L48 58 L40 60 L34 44 L36 74 L44 112 L20 112 L26 72 L24 44 L14 62 L8 58 L20 34 C16 28 17 20 22 16 L18 6 L30 12 Z"/><circle cx="31" cy="24" r="3" fill="#f6ead2"/></svg><figcaption>Rama</figcaption></figure>'
-  +'<figure><svg viewBox="0 0 62 118" fill="currentColor"><path d="M38 2 L46 16 L40 18 C44 24 44 30 40 34 L48 58 L40 60 L34 44 L36 74 L44 112 L20 112 L26 72 L24 44 L14 62 L8 58 L20 34 C16 28 17 20 22 16 L18 6 L30 12 Z"/><circle cx="31" cy="24" r="3" fill="#f6ead2"/></svg><figcaption>Sinta</figcaption></figure></div>'
+  +'<figure><svg viewBox="0 0 62 118" fill="currentColor"><circle cx="24" cy="10" r="7"/><path d="M34 8 L42 18 L37 21 C41 27 40 32 36 36 L44 56 L37 58 L32 45 L34 70 L50 112 L12 112 L28 70 L26 45 L16 60 L10 56 L22 36 C18 30 20 22 26 18 Z"/><circle cx="31" cy="24" r="3" fill="#f6ead2"/></svg><figcaption>Sinta</figcaption></figure></div>'
   +'<p class="catatan">Wayang Rama–Sinta, lambang kesetiaan penganten kakung saha putri.</p>';
 var mempelai=document.querySelector("#mempelai .reveal");
  if(mempelai)mempelai.insertAdjacentHTML("beforeend",wayang);
@@ -1305,7 +1370,7 @@ var mempelai=document.querySelector("#mempelai .reveal");
    +'<li><b>Ijab Kabul</b> — tabuh 08.00 WIB, pengesahan agama saha hukum.</li>'
    +'<li><b>Panggih</b> — temu manten sasampunipun ijab, kairing gending Kebo Giro, silih kembar mayang.</li>'
    +'<li><b>Pahargyan</b> — resepsi tabuh 11.00–13.00 WIB, kirab saha sungkeman.</li></ul>'
-   +'<p class="alamat">Busana penganten gagrak Solo Putri: penganten putri kebaya beludru, paes hitam, jarik sido asih; penganten kakung beskap, blangkon, keris. Kembar mayang sepasang, janur kuning penanda hajatan.</p>';
+   +'<p class="alamat">Busana penganten gagrag Solo Putri: penganten putri kebaya beludru, paes hitam, jarik sido asih; penganten kakung beskap, blangkon, keris. Kembar mayang sepasang, janur kuning penanda hajatan.</p>';
   var kartu=acara.querySelectorAll(".kartu");
   acara.insertBefore(adat,kartu[kartu.length-1]);
  }
@@ -1324,6 +1389,9 @@ var mempelai=document.querySelector("#mempelai .reveal");
  var kp=document.querySelector(".kepada");if(kp)kp.innerHTML=kp.innerHTML.replace("Kepada Yth.","Katur Dhumateng");
  document.querySelectorAll("#nav-bawah a").forEach(function(a){a.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.includes("Penganten Kakung"))n.textContent="Penganten";});});
  var tw=document.getElementById("teks-wa");if(tw)tw.value=tw.value.replace("Kepada Yth. Bapak/Ibu/Saudara/i","Katur dhumateng Bapak/Ibu/Sedherek");
+ var mk=document.querySelector("#mempelai .kicker");if(mk)mk.textContent="Pinanganten";
+ document.querySelectorAll(".alamat").forEach(function(el){if(el.innerHTML.includes("Emerald"))el.innerHTML=el.innerHTML.replace("Emerald · Emas · Krem · Sage","Sogan · Emas · Krem · Hijau Tua");});
+ document.querySelectorAll(".swatch").forEach(function(el,i){el.style.background=["#6b421c","#c9a227","#efe3c2","#234434"][i]||el.style.background;});
  var dc=document.querySelector('[aria-label^="Warna dress code"]');
  if(dc)dc.setAttribute("aria-label","Warna dress code: sogan, emas, krem, hijau tua");
 })();
