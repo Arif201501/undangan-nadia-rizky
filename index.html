@@ -10,6 +10,8 @@
 <meta property="og:url" content="https://arif201501.github.io/undangan-nadia-rizky/">
 <meta name="theme-color" content="#0c2b21">
 <meta name="robots" content="noindex,nofollow">
+<meta http-equiv="Cache-Control" content="no-cache">
+<!-- versi amplop final 20261213-0552: segel emas utuh, surat tersembunyi saat tertutup -->
 <meta property="og:title" content="The Wedding of Nadia & Rizky">
 <meta property="og:description" content="Sabtu, 12 Juni 2027 — Kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu.">
 <meta property="og:image" content="https://arif201501.github.io/undangan-nadia-rizky/assets/og-image.jpg">
@@ -601,6 +603,15 @@ body[data-tema="jawa"] .monogram{width:76px;height:76px;aspect-ratio:1/1;flex:no
 /* surat di dalam amplop tidak dirender sebelum dibuka (bukan teks tertutup) */
 .amplop-surat{visibility:hidden}
 #sampul.terbuka .amplop-surat{visibility:visible}
+/* ===== AMPLOP FINAL 13 DES 05:46 (screenshot bos: surat nongol, segel hilang) =====
+   Kunci final anti-regresi: surat tidak pernah terlihat saat tertutup,
+   segel emas utuh selalu tampil di ujung flap, garis flap tegas. */
+.amplop-surat{visibility:hidden!important;opacity:0}
+#sampul.terbuka .amplop-surat{visibility:visible!important;opacity:1}
+.segel{display:block!important;opacity:1;visibility:visible;z-index:6}
+.segel i{clip-path:none!important;border-radius:50%!important;opacity:1}
+#sampul.terbuka .segel{opacity:0}
+.amplop-flap{filter:drop-shadow(0 2px 0 rgba(231,198,90,.9)) drop-shadow(0 6px 8px rgba(0,0,0,.35))}
 /* kontras + target sentuh dari qc_web */
 body[data-tema="chat"] #btn-buka{color:#043b2a}
 body[data-tema="chat"] .chat-header .avatar{color:#043b2a}
