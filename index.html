@@ -1098,7 +1098,7 @@ document.querySelectorAll("[data-pilih-tema]").forEach(function(a){
 });
 
 var to=params.get("to");
-if(to){ var tampil=to.length>80?to.slice(0,79).trimEnd()+"…":to; $("nama-tamu").textContent=tampil; $("nama-tamu").title=to; $("f-nama").value=tampil; if(to.length>42)document.body.classList.add("nama-panjang"); }
+if(to){ var tampil=to; $("nama-tamu").textContent=tampil; $("nama-tamu").title=to; $("f-nama").value=tampil; if(to.length>42)document.body.classList.add("nama-panjang"); }
 
 /* Toast */
 var toastTimer;
@@ -1427,6 +1427,7 @@ var mempelai=document.querySelector("#mempelai .reveal");
 
 
 
+
 <!-- QC-FINAL-20261213 -->
 <style>
 /* Perbaikan sisa QC: tidak ada overlay menimpa konten, reveal tidak
@@ -1546,6 +1547,10 @@ body[data-tema="chat"] .sampul-spacer{flex:0 1 6px;min-height:6px}
 body[data-tema="chat"] .chat-salam{display:block;align-self:flex-start;background:#fff;color:#111b21;border-radius:12px 12px 12px 0;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,.15);margin-top:10px;max-width:88%;font-size:15px;line-height:1.5}
 .badge-aktif{position:static;display:inline-block;margin:0 0 10px}
 .tema-kartu,.paket-kartu{padding-top:18px}
+
+body.nama-panjang[data-tema="chat"] .chat-foto{display:none}
+body.nama-panjang[data-tema="chat"] .chat-salam{margin-top:2px}
+body.nama-panjang .nama-tamu{font-size:15px;line-height:1.45}
 @media(max-width:360px){#nav-bawah a,#btn-musik small{font-size:9px}.info-aksi .btn{padding:12px 14px}}
 </style>
 <script>
