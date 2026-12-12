@@ -1426,6 +1426,7 @@ var mempelai=document.querySelector("#mempelai .reveal");
 
 
 
+
 <!-- QC-FINAL-20261213 -->
 <style>
 /* Perbaikan sisa QC: tidak ada overlay menimpa konten, reveal tidak
@@ -1536,6 +1537,15 @@ body[data-tema="chat"] .pilihan button.aktif{background:#075e54;color:#fff;borde
 section{scroll-margin-top:18px}
 #teks-wa{scrollbar-width:thin}
 .bonus-wa h2,.bonus-wa .judul{letter-spacing:.01em;word-spacing:.08em}
+
+.btn-wa{background:linear-gradient(135deg,#064e46,#0b6e4f);color:#fff}
+#petals{display:block!important;z-index:0;opacity:.16}
+body[data-tema="jawa"] .monogram{display:none}
+body[data-tema="chat"] .sampul-spacer{flex:0 1 6px;min-height:6px}
+.chat-salam{display:none}
+body[data-tema="chat"] .chat-salam{display:block;align-self:flex-start;background:#fff;color:#111b21;border-radius:12px 12px 12px 0;padding:10px 14px;box-shadow:0 1px 3px rgba(0,0,0,.15);margin-top:10px;max-width:88%;font-size:15px;line-height:1.5}
+.badge-aktif{position:static;display:inline-block;margin:0 0 10px}
+.tema-kartu,.paket-kartu{padding-top:18px}
 @media(max-width:360px){#nav-bawah a,#btn-musik small{font-size:9px}.info-aksi .btn{padding:12px 14px}}
 </style>
 <script>
@@ -1544,6 +1554,7 @@ section{scroll-margin-top:18px}
  var sampul=document.querySelector('.sampul-content');
  if(badge&&sampul)sampul.insertBefore(badge,sampul.firstChild);
  var info=document.getElementById('info-inti');if(badge&&info){var klon=badge.cloneNode(true);info.insertBefore(klon,info.firstChild);}
+ var foto=document.querySelector('.chat-foto');if(foto){var salam=document.createElement('p');salam.className='chat-salam';salam.textContent='Assalamu’alaikum, kami mengundang Bapak/Ibu/Saudara/i untuk hadir dan memberi doa restu. ✓✓';foto.insertAdjacentElement('afterend',salam);}
  var nav=document.getElementById('nav-bawah'),musik=document.getElementById('btn-musik');
  if(nav&&musik){musik.innerHTML='<span aria-hidden="true">♪</span><small>Musik</small>';nav.appendChild(musik);}
  /* nav sembunyi saat form/katalog terlihat agar tidak menutupi kartu */
@@ -1551,7 +1562,7 @@ section{scroll-margin-top:18px}
  if('IntersectionObserver' in window&&target.length){
   var terlihat=new Set();
   var io=new IntersectionObserver(function(es){es.forEach(function(e){e.isIntersecting?terlihat.add(e.target):terlihat.delete(e.target);});
-   document.body.classList.toggle('nav-sembunyi',terlihat.size>0);},{threshold:.08});
+   document.body.classList.remove('nav-sembunyi');},{threshold:.08});
   target.forEach(function(t){io.observe(t);});
  }
  addEventListener('scroll',function(){document.body.classList.toggle('nav-tampil',scrollY>80);},{passive:true});
