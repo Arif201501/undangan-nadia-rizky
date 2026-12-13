@@ -38,7 +38,7 @@ body{font-family:var(--sans);font-size:16px;line-height:1.65;color:var(--ink);
 body.locked{overflow:hidden}
 .wrap{max-width:480px;margin:0 auto;position:relative;background:var(--ivory2);
   box-shadow:0 0 60px rgba(0,0,0,.55)}
-img{display:block;max-width:100%}
+img{display:block;max-width:100%;height:auto}
 .badge-contoh{position:fixed;top:12px;right:12px;z-index:200;background:rgba(12,43,33,.92);
   color:var(--gold3);border:1px solid var(--gold);border-radius:999px;padding:4px 14px;
   font-size:12px;letter-spacing:.22em;font-weight:600;text-transform:uppercase}
@@ -136,8 +136,8 @@ h2.judul{font-family:var(--script);font-size:52px;font-weight:400;line-height:1.
 .tl-teks{color:#e6dec6;font-size:16px}
 /* galeri */
 .galeri-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:28px}
-.galeri-grid button{border:none;padding:0;background:none;cursor:pointer;border-radius:16px;overflow:hidden}
-.galeri-grid img{width:100%;aspect-ratio:3/4;object-fit:cover;transition:transform .5s}
+.galeri-grid button{border:none;padding:0;background:none;cursor:pointer;border-radius:16px;overflow:hidden;width:100%;aspect-ratio:3/4;display:block}
+.galeri-grid img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .5s}
 .galeri-grid button:hover img{transform:scale(1.05)}
 #lightbox{position:fixed;inset:0;z-index:180;background:rgba(4,14,10,.94);display:none;
   align-items:center;justify-content:center;flex-direction:column;gap:14px;padding:20px}
@@ -188,7 +188,8 @@ footer{padding:26px 30px 120px;text-align:center;background:var(--emerald);color
   font-size:20px;display:none;align-items:center;justify-content:center;box-shadow:0 10px 26px rgba(0,0,0,.35);
   right:max(14px,calc(50% - 226px))}
 #btn-musik.tampil{display:flex}
-#btn-musik.putar{animation:spin 5s linear infinite}
+#btn-musik.putar{animation:none}
+#btn-musik.putar span{display:inline-block;animation:spin 5s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 #toast{position:fixed;bottom:160px;left:50%;transform:translate(-50%,16px);z-index:190;opacity:0;
   background:var(--emerald);color:var(--gold3);border:1px solid var(--gold);border-radius:999px;
@@ -1108,7 +1109,7 @@ function toast(msg){ var t=$("toast"); t.textContent=msg; t.classList.add("tampi
 /* Musik: mulai setelah Buka, tombol jeda/putar */
 var musik=$("musik"), btnMusik=$("btn-musik"); musik.volume=0.35;
 function setMusikUI(){ btnMusik.classList.toggle("putar",!musik.paused);
-  btnMusik.innerHTML=(musik.paused?"▶":"♪")+"<small>Musik</small>";
+  btnMusik.innerHTML="<span aria-hidden=\"true\">"+(musik.paused?"▶":"♪")+"</span><small>Musik</small>";
   btnMusik.setAttribute("aria-label",musik.paused?"Putar musik":"Jeda musik"); }
 musik.addEventListener("play",setMusikUI); musik.addEventListener("pause",setMusikUI);
 btnMusik.addEventListener("click",function(){ if(musik.paused){musik.play().catch(function(){});}else{musik.pause();} });
@@ -1360,7 +1361,7 @@ $("form-rsvp").addEventListener("submit",function(e){
  ["The Wedding Of","Pawiwahan"],["Acara & Peta","Wektu saha Papan"],
  ["Konfirmasi Hadir","Pawartos Rawuh"],["Beranda","Wiwitan"],["Galeri","Potret"]];
  document.querySelectorAll("p,button,a,h2,h3,span,small").forEach(function(el){
-  
+  if(el.closest("#katalog"))return;
   ganti.forEach(function(g){el.childNodes.forEach(function(n){if(n.nodeType===3&&n.textContent.includes(g[0]))n.textContent=n.textContent.replace(g[0],g[1]);});});
  });
 })();
@@ -1408,6 +1409,7 @@ var mempelai=document.querySelector("#mempelai .reveal");
   ["Amplop Digital","Tanda Asih"],["Konfirmasi Kehadiran","Nyuwun Rawuhipun"],
   ["Perjalanan Kami","Lelampahan Kekalih"]];
  document.querySelectorAll("p,button,a,h2,h3,span,small,li").forEach(function(el){
+  if(el.closest("#katalog"))return;
   ganti.forEach(function(g){if(el.children.length===0&&el.textContent.includes(g[0]))el.textContent=el.textContent.replace(g[0],g[1]);});
  });
  var kp=document.querySelector(".kepada");if(kp)kp.innerHTML=kp.innerHTML.replace("Kepada Yth.","Katur Dhumateng");
@@ -1474,7 +1476,7 @@ body.nama-panjang[data-tema="chat"] .sampul-nama{font-size:28px;padding:10px 14p
 .tema-kartu .btn,.paket-kartu .btn{border-radius:14px;white-space:normal;text-align:center;line-height:1.35}
 .badge-aktif{top:10px;right:12px;max-width:calc(100% - 24px)}
 /* galeri wajah tidak terpotong */
-.galeri-grid img{aspect-ratio:4/5;object-position:center 16%}
+.galeri-grid img{object-position:center 18%}
 .hero-foto,.mempelai-foto,.chat-foto img{object-position:center 16%}
 .sosial{width:48px;height:48px;min-width:48px;min-height:48px;line-height:1;overflow:visible;position:relative;z-index:2}
 /* nav + musik satu baris bawah, tidak meluber 320px, tidak menimpa form */
@@ -1517,7 +1519,7 @@ body[data-tema="jawa"] #qris-svg{filter:sepia(1) saturate(1.4) hue-rotate(-18deg
 body[data-tema="chat"] #qris-svg{filter:hue-rotate(18deg)}
 
 body[data-tema="chat"] .sampul-tanggal{background:transparent!important;border:none;color:#54656f!important;text-shadow:none}
-.galeri-grid img{aspect-ratio:3/4;object-fit:contain;background:#f8f2e4}
+.galeri-grid img{object-fit:cover}
 .prev-jawa{background-color:#2e1a0c!important;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='56' height='56' viewBox='0 0 56 56'%3E%3Cg fill='none' stroke='%23d9a84e' stroke-opacity='.35' stroke-width='1.4'%3E%3Cellipse cx='28' cy='14' rx='10' ry='14'/%3E%3Cellipse cx='28' cy='42' rx='10' ry='14'/%3E%3Cellipse cx='14' cy='28' rx='14' ry='10'/%3E%3Cellipse cx='42' cy='28' rx='14' ry='10'/%3E%3C/g%3E%3C/svg%3E")!important}
 .prev-chat{background-image:none!important}
 .prev-emerald{background-image:none!important;background-color:#0c2b21}
@@ -1555,6 +1557,20 @@ body.nama-panjang .nama-tamu{font-size:15px;line-height:1.45}
 
 @media(max-height:640px){body.nama-panjang[data-tema="chat"] .chat-salam{display:none}body.nama-panjang[data-tema="chat"] .nama-tamu{font-size:13px;line-height:1.35}body.nama-panjang[data-tema="chat"] .sampul-nama{font-size:30px}}
 @media(max-width:360px){#nav-bawah a,#btn-musik small{font-size:9px}.info-aksi .btn{padding:12px 14px}}
+
+/* perbaikan 13 Des 06:48: penutup Chat terbaca, sampul Chat muat satu layar */
+body[data-tema="chat"] #penutup p{color:#111b21!important}
+body[data-tema="chat"] #penutup .kicker{color:#075e54!important}
+body[data-tema="chat"] #penutup .salam{color:#075e54!important;font-weight:600}
+body[data-tema="chat"] #penutup .penutup-nama{color:#075e54!important}
+@media(max-height:860px){
+ body[data-tema="chat"] .chat-foto img{height:126px}
+ body[data-tema="chat"] .chat-salam{font-size:14px;padding:8px 12px;margin-top:8px}
+ body[data-tema="chat"] .sampul-nama{font-size:27px;padding:8px 16px;margin-top:8px}
+ body[data-tema="chat"] .sampul-content{gap:2px}
+ body[data-tema="chat"] #btn-buka{padding:14px;margin-top:10px}
+}
+body[data-tema="jawa"] .ornamen-jawa .aksara{line-height:2;padding:6px 16px}
 </style>
 <script>
 (function(){
